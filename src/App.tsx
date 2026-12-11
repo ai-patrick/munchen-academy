@@ -4,6 +4,7 @@ import { HeroSection } from './components/HeroSection';
 import { ExamPrepSection } from './components/ExamPrepSection';
 import { ProgrammesSection } from './components/ProgrammesSection';
 import { FreeLessonAdmissionsSection } from './components/FreeLessonAdmissionsSection';
+import { ExamPartnersLoop } from './components/ExamPartnersLoop';
 import { FooterAndFloatingActions } from './components/FooterAndFloatingActions';
 import { AdmissionsModal, SubmissionRecord } from './components/AdmissionsModal';
 import { ExamLevel, ExamProvider, ModalMode, ProgrammeTrack } from './data/academyData';
@@ -66,6 +67,8 @@ export default function App() {
         <ProgrammesSection onOpenModal={handleOpenModal} />
 
         <FreeLessonAdmissionsSection onOpenModal={handleOpenModal} />
+
+        <ExamPartnersLoop />
       </main>
 
       <FooterAndFloatingActions onOpenModal={(mode) => handleOpenModal(mode)} />
