@@ -24,7 +24,7 @@ export interface SkillCardItem {
 
 export const ACADEMY_IMAGES = {
   logo: {
-    src: '/assets/aistudio/WhatsApp_Image_2026-12-04_at_20.33.54__2__44d45ad3.jpeg',
+    src: '/assets/aistudio/WhatsApp_Image_2026-12-04_at_20.33.54_aeb8bb33.jpeg',
     alt: 'München International College',
   },
   hero: {
