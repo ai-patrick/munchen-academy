@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnnouncementAndHeader } from './components/AnnouncementAndHeader';
 import { HeroSection } from './components/HeroSection';
 import { ExamPrepSection } from './components/ExamPrepSection';
+import { WhyLearnGermanSection } from './components/WhyLearnGermanSection';
 import { ProgrammesSection } from './components/ProgrammesSection';
 import { FreeLessonAdmissionsSection } from './components/FreeLessonAdmissionsSection';
 import { ExamPartnersLoop } from './components/ExamPartnersLoop';
@@ -65,6 +66,8 @@ export default function App() {
         />
 
         <ProgrammesSection onOpenModal={handleOpenModal} />
+
+        <WhyLearnGermanSection />
 
         <FreeLessonAdmissionsSection onOpenModal={handleOpenModal} />
 

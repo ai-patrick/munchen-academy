@@ -81,6 +81,10 @@ export const FreeLessonAdmissionsSection: React.FC<FreeLessonAdmissionsSectionPr
             </button>
           </div>
 
+          <p className="font-body text-body-md text-light-inverse-on-surface/90">
+            Quality teaching. Real connections. Opportunities beyond the classroom.
+          </p>
+
           <div className="flex flex-wrap items-center gap-gutter-md">
             <button
               type="button"

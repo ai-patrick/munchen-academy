@@ -82,6 +82,29 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <span>Book a Free Lesson</span>
               </button>
             </div>
+
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-x-2.5 gap-y-1 text-body-sm text-light-inverse-on-surface/85">
+              <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                <span className="material-symbols-outlined text-[16px] leading-none text-gold" aria-hidden="true">
+                  check
+                </span>
+                <span>Industry-standard teaching</span>
+              </span>
+              <span aria-hidden="true">·</span>
+              <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                <span className="material-symbols-outlined text-[16px] leading-none text-gold" aria-hidden="true">
+                  check
+                </span>
+                <span>Learn with others</span>
+              </span>
+              <span aria-hidden="true">·</span>
+              <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                <span className="material-symbols-outlined text-[16px] leading-none text-gold" aria-hidden="true">
+                  check
+                </span>
+                <span>Pathways abroad</span>
+              </span>
+            </div>
           </div>
 
           {/* Right Column: Overlapping German Exam Selection Card */}
