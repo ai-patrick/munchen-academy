@@ -24,23 +24,23 @@ export interface SkillCardItem {
 
 export const ACADEMY_IMAGES = {
   logo: {
-    src: 'https://lh3.googleusercontent.com/aida/ALJJyrDadbhepHnyBR61Rx99jEjl9Ak_XQ8BW_VBqj0IU3MbwUClYn-2wah9IYJxusozzqlLJbU0plTa6FIo5e91su_mQsmLHY5AS7vpU6hvDqn_JnIaSd2Sz2JGyzlYXq59Xyj2oUGKY_PN-v5JMICUWgMPcRkL8R5FCDkQS3Q1LDxMlCB0GlPlFFLCWFLhfu3fiEtL1EcNd82uHHWvWy57soAH88XVaLgUeR-AWIGL7qFB9U3GUhDidc4LSVc',
+    src: '/assets/aistudio/WhatsApp_Image_2026-12-04_at_20.33.54__2__44d45ad3.jpeg',
     alt: 'München International College',
   },
   hero: {
-    src: 'https://lh3.googleusercontent.com/aida/ALJJyrCK7PmkhoxkLopBSQnQA44G0FHY65-ZWxWq0NPNFGfbvcV_0oFsAO9ihbPs2f5wp5PIIg1QaaEorT9IPE7ghWobihiBn4IX1VJAxOwuv1w8gFxa0KdyJYpXC2PTpW7o7vs0eSD-4GHWdpgPtiquUJ9UkUOhr5H08dII8vXba4vNYDOa_zrMEGy-988K_dzQg9UY0lJ3C7jsZOl-nRdv-dPyudK2gErDNUfEZpjc02lrfKYjsSf4',
+    src: '/src/assets/images/hero_academy_1797007893750.jpg',
     alt: 'Adult learners and instructor in a modern MIC German Academy seminar room',
   },
   examPrep: {
-    src: 'https://lh3.googleusercontent.com/aida/ALJJyrCMi3F_C-lb0q_ibqdy3uNDSdHjw1uEr0GAyxH1VVkAYRpSDRF1qWCWFKJ-lmXDTvNd_gs9WU5h2L68DZ_Hz9D-M2RwrImaIA0_n5SoXigTUPkqTlNqxN-LS4wARZwo9_rG0w2f10EoSI05JdfYjyVwNzWd9DCAQ1NMHZJHrOLjAssgPHFdSJ8gURQb9lQlFhWY1gqba2OEqZ1L2S5jVOpTUI4GxBQrBk9gYH1E2kkcC-2TZNSFWTA5NQ',
+    src: '/src/assets/images/exam_prep_study_1797007894135.jpg',
     alt: 'Student preparing for German A1, A2, and B1 exams with workbooks and flashcards',
   },
   programme: {
-    src: 'https://lh3.googleusercontent.com/aida/ALJJyrD6D2EpXP3ly4gW9e4sH7FSvWWxZ0wHUm725Qi0r0PR_VIN4Wa5IZU-gxrVfRzSug4Wo0w9A9-5E_CtW3k36yt0yDjcVdl1k_ztVQQDrOGila3xvFsvTzOuv2SUdwXu5aeUo0DNJ23lJ3PWPiQXmxotBZerWOqLDjGNlUjeL2nlapjldTgs7sO9LTEWxu_nM-jy3O8SzDBwOWv-U8l0H0H4xWW7XehtpgvWx_NXtTRGCpTt-zTORdKq38s',
+    src: '/src/assets/images/programme_seminar_1797007893674.jpg',
     alt: 'Small group German language seminar at MIC German Academy',
   },
   freeLesson: {
-    src: 'https://lh3.googleusercontent.com/aida/ALJJyrBqhxE1up8rmupTAJhq2nCLc7F6OeUXt7CLnIXXlobOGH1C5NWsy8ZyaBUfWNiGpTEsdEErcLB4PuVA5Herq-O3_RelyY5TUzwMHoGw3BN5Dr-NyROWOsOlpBtKVQMJwxDVuuBDCAsshEgYL7EQDTuCGzGz2GKCivZA0yxGs2Uz_lhk-eOgQJQ1EGLUqkpAwQ56XGgmIEreAe2yb91fJeK5sE-UaSAEIfiuZJQANJKqW24Jl7wtmmjt4pE',
+    src: '/src/assets/images/free_lesson_tutor_1797007894466.jpg',
     alt: 'MIC German Academy instructor guiding a student during a free introductory lesson',
   },
 } as const;

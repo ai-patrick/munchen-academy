@@ -41,13 +41,13 @@ export const AnnouncementAndHeader: React.FC<AnnouncementAndHeaderProps> = ({ on
           {/* Brand Mark */}
           <a
             href="#"
-            className="inline-flex items-center shrink-0 bg-logo-bg px-2.5 py-1.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+            className="inline-flex items-center shrink-0 bg-logo-bg p-1 sm:px-1.5 sm:py-1 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
             aria-label="MIC German Academy Home"
           >
             <AcademyImage
               src={ACADEMY_IMAGES.logo.src}
               alt={ACADEMY_IMAGES.logo.alt}
-              className="h-9 sm:h-10 w-auto object-contain"
+              className="h-9 sm:h-10 w-auto rounded-sm object-contain"
               fallbackIcon="school"
               fallbackLabel="MIC"
               darkFallback
