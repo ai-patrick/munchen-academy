@@ -192,56 +192,6 @@ export const AnnouncementAndHeader: React.FC<AnnouncementAndHeaderProps> = ({ on
           </nav>
         )}
 
-        {/* 3. Quick-Links Row below Main Navbar */}
-        <div className="w-full bg-light-surface-container-low border-t border-light-outline-variant">
-          <div className="max-w-7xl mx-auto px-page-margin py-2 flex flex-wrap items-center gap-gutter-sm">
-            <a
-              href="#exam-prep"
-              className="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-primary-container hover:text-light-on-primary-container transition-colors duration-150 ease-state-change whitespace-nowrap shrink-0"
-            >
-              <span className="material-symbols-outlined text-body-sm text-light-primary" aria-hidden="true">
-                workspace_premium
-              </span>
-              <span>German Exam Preparation</span>
-            </a>
-            <a
-              href="#free-lesson"
-              className="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-secondary-container hover:text-light-on-secondary-container transition-colors duration-150 ease-state-change whitespace-nowrap shrink-0"
-            >
-              <span className="material-symbols-outlined text-body-sm text-light-secondary" aria-hidden="true">
-                play_lesson
-              </span>
-              <span>Free Lesson</span>
-            </a>
-            <a
-              href="#programmes"
-              className="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-primary-container hover:text-light-on-primary-container transition-colors duration-150 ease-state-change whitespace-nowrap shrink-0"
-            >
-              <span className="material-symbols-outlined text-body-sm text-light-primary" aria-hidden="true">
-                calendar_month
-              </span>
-              <span>Programmes</span>
-            </a>
-            <a
-              href="#admissions"
-              className="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-primary-container hover:text-light-on-primary-container transition-colors duration-150 ease-state-change whitespace-nowrap shrink-0"
-            >
-              <span className="material-symbols-outlined text-body-sm text-light-primary" aria-hidden="true">
-                assignment_turned_in
-              </span>
-              <span>Admissions</span>
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-primary-container hover:text-light-on-primary-container transition-colors duration-150 ease-state-change whitespace-nowrap shrink-0"
-            >
-              <span className="material-symbols-outlined text-body-sm text-light-primary" aria-hidden="true">
-                support_agent
-              </span>
-              <span>Contact</span>
-            </a>
-          </div>
-        </div>
       </header>
     </>
   );
