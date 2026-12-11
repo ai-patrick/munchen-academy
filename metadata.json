@@ -1,0 +1,6 @@
+{
+  "name": "MIC German Academy",
+  "description": "German Exam Preparation for A1, A2, and B1 across Goethe, telc, and ÖSD, alongside structured 3-month German language programmes at München International College.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
