@@ -9,6 +9,7 @@ import {
   ModalMode,
   ProgrammeTrack,
 } from '../data/academyData';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export interface SubmissionRecord {
   id: string;
@@ -219,9 +220,13 @@ export const AdmissionsModal: React.FC<AdmissionsModalProps> = ({
                     : 'bg-light-surface text-light-on-surface border-light-outline-variant hover:border-light-primary'
                 }`}
               >
-                <span className="material-symbols-outlined text-body-sm" aria-hidden="true">
-                  {tab.icon}
-                </span>
+                {tab.id === 'whatsapp' ? (
+                  <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                ) : (
+                  <span className="material-symbols-outlined text-body-sm" aria-hidden="true">
+                    {tab.icon}
+                  </span>
+                )}
                 <span>{tab.label}</span>
               </button>
             );

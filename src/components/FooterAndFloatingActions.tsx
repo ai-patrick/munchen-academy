@@ -1,6 +1,7 @@
 import React from 'react';
 import { ACADEMY_IMAGES, ModalMode } from '../data/academyData';
 import { AcademyImage } from './AcademyImage';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface FooterAndFloatingActionsProps {
   onOpenModal: (mode: ModalMode) => void;
@@ -107,11 +108,9 @@ export const FooterAndFloatingActions: React.FC<FooterAndFloatingActionsProps> =
           type="button"
           onClick={() => onOpenModal('whatsapp')}
           aria-label="Chat on WhatsApp"
-          className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-whatsapp text-on-whatsapp hover:opacity-90 transition-opacity duration-150 ease-state-change shadow-xl cursor-pointer"
+          className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-whatsapp text-white hover:opacity-90 transition-opacity duration-150 ease-state-change shadow-xl cursor-pointer"
         >
-          <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
-            chat
-          </span>
+          <WhatsAppIcon className="w-7 h-7" />
         </button>
       </div>
     </>
