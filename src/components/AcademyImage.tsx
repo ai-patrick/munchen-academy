@@ -7,6 +7,7 @@ interface AcademyImageProps {
   fallbackIcon?: string;
   fallbackLabel?: string;
   darkFallback?: boolean;
+  compact?: boolean;
 }
 
 export const AcademyImage: React.FC<AcademyImageProps> = ({
@@ -16,10 +17,30 @@ export const AcademyImage: React.FC<AcademyImageProps> = ({
   fallbackIcon = 'school',
   fallbackLabel,
   darkFallback = false,
+  compact = false,
 }) => {
   const [hasError, setHasError] = useState(false);
 
   if (hasError) {
+    if (compact) {
+      return (
+        <div
+          role="img"
+          aria-label={alt}
+          className={`inline-flex items-center justify-center gap-1.5 px-2.5 text-center ${
+            darkFallback ? 'bg-logo-bg text-gold' : 'bg-light-surface-container text-light-primary'
+          } ${className}`}
+        >
+          <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+            {fallbackIcon}
+          </span>
+          {fallbackLabel && (
+            <span className="font-headline text-title-md tracking-wide">{fallbackLabel}</span>
+          )}
+        </div>
+      );
+    }
+
     return (
       <div
         role="img"

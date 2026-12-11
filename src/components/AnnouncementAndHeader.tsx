@@ -37,7 +37,7 @@ export const AnnouncementAndHeader: React.FC<AnnouncementAndHeaderProps> = ({ on
 
       {/* 2. Main Navigation Bar */}
       <header className="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant shadow-sm">
-        <div className="max-w-7xl mx-auto px-page-margin py-3 flex items-center justify-between gap-gutter-lg">
+        <div className="max-w-7xl mx-auto px-4 sm:px-page-margin py-3 flex items-center justify-between gap-3 sm:gap-gutter-lg">
           {/* Brand Mark */}
           <a
             href="#"
@@ -47,10 +47,11 @@ export const AnnouncementAndHeader: React.FC<AnnouncementAndHeaderProps> = ({ on
             <AcademyImage
               src={ACADEMY_IMAGES.logo.src}
               alt={ACADEMY_IMAGES.logo.alt}
-              className="h-10 w-auto object-contain"
+              className="h-9 sm:h-10 w-auto object-contain"
               fallbackIcon="school"
               fallbackLabel="MIC"
               darkFallback
+              compact
             />
           </a>
 
@@ -115,7 +116,7 @@ export const AnnouncementAndHeader: React.FC<AnnouncementAndHeaderProps> = ({ on
             <button
               type="button"
               onClick={() => onOpenModal('register')}
-              className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-on-primary-container transition-colors duration-150 ease-state-change shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center gap-gutter-xs px-3 sm:px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-xs sm:text-label-lg hover:bg-light-on-primary-container transition-colors duration-150 ease-state-change shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>Register German Course</span>
             </button>

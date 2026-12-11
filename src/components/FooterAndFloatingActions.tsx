@@ -26,6 +26,7 @@ export const FooterAndFloatingActions: React.FC<FooterAndFloatingActionsProps> =
                 fallbackIcon="school"
                 fallbackLabel="MIC"
                 darkFallback
+                compact
               />
             </a>
             <p className="font-body text-body-sm text-light-inverse-on-surface max-w-prose">
