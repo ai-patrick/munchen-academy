@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
+  buildWhatsAppUrl,
   COHORT_SCHEDULES,
   EXAM_LEVELS,
   EXAM_PROVIDERS,
@@ -8,6 +9,7 @@ import {
   FREE_LESSON_SLOTS,
   ModalMode,
   ProgrammeTrack,
+  WHATSAPP_DISPLAY_NUMBER,
 } from '../data/academyData';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
@@ -155,9 +157,17 @@ export const AdmissionsModal: React.FC<AdmissionsModalProps> = ({
     setConfirmedRecord(record);
   };
 
+  const composedWhatsappText = [
+    whatsappMessage.trim(),
+    fullName.trim() ? `Name: ${fullName.trim()}` : '',
+    phone.trim() ? `Contact: ${phone.trim()}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
+
   const handleCopyWhatsapp = async () => {
     try {
-      await navigator.clipboard.writeText(whatsappMessage);
+      await navigator.clipboard.writeText(composedWhatsappText);
       setCopiedWhatsapp(true);
       setTimeout(() => setCopiedWhatsapp(false), 2000);
     } catch {
@@ -291,13 +301,26 @@ export const AdmissionsModal: React.FC<AdmissionsModalProps> = ({
                 >
                   Submit Another Request
                 </button>
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="px-gutter-lg py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-on-primary-container transition-colors cursor-pointer"
-                >
-                  Done
-                </button>
+                <div className="flex flex-wrap items-center gap-gutter-sm">
+                  <a
+                    href={buildWhatsAppUrl(
+                      `Hello MIC German Academy Admissions (${confirmedRecord.id}), I just submitted a ${confirmedRecord.mode} request for ${confirmedRecord.level} · ${confirmedRecord.provider} (${confirmedRecord.track}). Name: ${confirmedRecord.fullName}.`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-whatsapp text-white font-label text-label-md hover:opacity-90 transition-opacity"
+                  >
+                    <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                    <span>Send via WhatsApp</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="px-gutter-lg py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-on-primary-container transition-colors cursor-pointer"
+                  >
+                    Done
+                  </button>
+                </div>
               </div>
             </div>
           ) : (
@@ -439,12 +462,34 @@ export const AdmissionsModal: React.FC<AdmissionsModalProps> = ({
                   </div>
                   <div>
                     <span className="font-label text-label-md text-light-primary block">
-                      Direct Contact
+                      Direct Contact &amp; WhatsApp
                     </span>
                     <span className="text-light-on-surface-variant">
-                      admissions@mic-german.de · +49 89 4120 9800
+                      admissions@mic-german.de · {WHATSAPP_DISPLAY_NUMBER}
                     </span>
                   </div>
+                </div>
+              )}
+
+              {mode === 'whatsapp' && (
+                <div className="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm text-body-sm">
+                  <div>
+                    <span className="font-label text-label-md text-light-primary block">
+                      MIC Admissions WhatsApp
+                    </span>
+                    <span className="text-light-on-surface tabular-nums">
+                      {WHATSAPP_DISPLAY_NUMBER}
+                    </span>
+                  </div>
+                  <a
+                    href={buildWhatsAppUrl(composedWhatsappText)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-whatsapp text-white font-label text-label-md hover:opacity-90 transition-opacity whitespace-nowrap"
+                  >
+                    <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                    <span>Open WhatsApp Chat</span>
+                  </a>
                 </div>
               )}
 
@@ -573,21 +618,55 @@ export const AdmissionsModal: React.FC<AdmissionsModalProps> = ({
                 >
                   Cancel
                 </button>
-                <button
-                  type="submit"
-                  className={`px-gutter-lg py-2.5 rounded-full font-label text-label-lg transition-colors shadow-md cursor-pointer ${
-                    mode === 'whatsapp'
-                      ? 'bg-whatsapp text-on-whatsapp hover:opacity-90'
-                      : mode === 'free-lesson'
-                      ? 'bg-light-secondary text-light-on-secondary hover:opacity-95'
-                      : 'bg-light-primary text-light-on-primary hover:bg-light-on-primary-container'
-                  }`}
-                >
-                  {mode === 'register' && 'Submit Course Registration'}
-                  {mode === 'free-lesson' && 'Confirm Free Lesson'}
-                  {mode === 'contact' && 'Send Admissions Enquiry'}
-                  {mode === 'whatsapp' && 'Send WhatsApp Enquiry'}
-                </button>
+                {mode === 'whatsapp' ? (
+                  <a
+                    href={buildWhatsAppUrl(composedWhatsappText)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => {
+                      if (fullName.trim() && phone.trim() && whatsappMessage.trim()) {
+                        const refNumber = `MIC-${Math.floor(1000 + Math.random() * 9000)}`;
+                        onSubmitRecord({
+                          id: refNumber,
+                          mode: 'whatsapp',
+                          fullName: fullName.trim(),
+                          email: 'whatsapp-enquiry@mic-german.de',
+                          phone: phone.trim(),
+                          level,
+                          provider,
+                          track,
+                          scheduleOrSlot: 'WhatsApp Direct Enquiry',
+                          format: studyFormat,
+                          notes: whatsappMessage.trim(),
+                          createdAt: new Date().toLocaleString('en-GB', {
+                            day: '2-digit',
+                            month: 'short',
+                            year: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          }),
+                        });
+                      }
+                    }}
+                    className="inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-whatsapp text-white font-label text-label-lg hover:opacity-90 transition-opacity shadow-md cursor-pointer"
+                  >
+                    <WhatsAppIcon className="w-5 h-5 shrink-0" />
+                    <span>Send on WhatsApp</span>
+                  </a>
+                ) : (
+                  <button
+                    type="submit"
+                    className={`px-gutter-lg py-2.5 rounded-full font-label text-label-lg transition-colors shadow-md cursor-pointer ${
+                      mode === 'free-lesson'
+                        ? 'bg-light-secondary text-light-on-secondary hover:opacity-95'
+                        : 'bg-light-primary text-light-on-primary hover:bg-light-on-primary-container'
+                    }`}
+                  >
+                    {mode === 'register' && 'Submit Course Registration'}
+                    {mode === 'free-lesson' && 'Confirm Free Lesson'}
+                    {mode === 'contact' && 'Send Admissions Enquiry'}
+                  </button>
+                )}
               </div>
             </form>
           )}

@@ -28,19 +28,19 @@ export const ACADEMY_IMAGES = {
     alt: 'München International College',
   },
   hero: {
-    src: '/src/assets/images/hero_academy_1797007893750.jpg',
+    src: '/assets/aistudio/home_f2e2156f.jpg',
     alt: 'Adult learners and instructor in a modern MIC German Academy seminar room',
   },
   examPrep: {
-    src: '/src/assets/images/exam_prep_study_1797007894135.jpg',
+    src: '/assets/aistudio/home1_57645146.jpg',
     alt: 'Student preparing for German A1, A2, and B1 exams with workbooks and flashcards',
   },
   programme: {
-    src: '/src/assets/images/programme_seminar_1797007893674.jpg',
+    src: '/assets/aistudio/home2_7bfdd5ef.jpg',
     alt: 'Small group German language seminar at MIC German Academy',
   },
   freeLesson: {
-    src: '/src/assets/images/free_lesson_tutor_1797007894466.jpg',
+    src: '/assets/aistudio/home3_4961938a.jpg',
     alt: 'MIC German Academy instructor guiding a student during a free introductory lesson',
   },
 } as const;
@@ -202,3 +202,11 @@ export const FREE_LESSON_SLOTS = [
   'This Thursday · 14:00 CET (Online or Munich Campus)',
   'This Saturday · 11:00 CET (Online or Munich Campus)',
 ] as const;
+
+export const WHATSAPP_DISPLAY_NUMBER = '+254 727 072145';
+export const WHATSAPP_E164_NUMBER = '254727072145';
+
+export function buildWhatsAppUrl(message: string): string {
+  return `https://wa.me/${WHATSAPP_E164_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
